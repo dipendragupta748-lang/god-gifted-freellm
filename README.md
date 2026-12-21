@@ -1,3 +1,79 @@
+# Meera Studio / Android (Termux) — FreeLLMAPI Setup Guide
+
+## Option A — 1-Command Auto Install (Sabse Aasaan)
+
+```bash
+git clone https://github.com/dipendragupta748-lang/god-gifted-freellm.git ~/freellmapi && bash ~/freellmapi/install-meera.sh
+```
+
+Phir start karo:
+```bash
+freellmapi-bg
+```
+Dashboard kholo: `http://localhost:3001`
+
+---
+
+## Option B — Video Jaisa Step-by-Step Copy-Paste Guide
+
+### 1. Update packages
+```bash
+pkg update && pkg upgrade -y
+```
+
+### 2. Install TUR repo (for Node.js 22)
+```bash
+pkg install -y tur-repo && pkg update
+```
+
+### 3. Check existing Node.js version
+```bash
+node --version && npm --version
+```
+
+### 4. Install isolated Node.js 22 and Git (keeps global Node safe)
+```bash
+pkg install -y nodejs-22 git
+```
+
+### 5. Clone FreeLLMAPI (apna khud ka repo)
+```bash
+cd ~
+git clone https://github.com/dipendragupta748-lang/god-gifted-freellm.git ~/freellmapi
+cd ~/freellmapi
+```
+
+### 6. Install dependencies using Node.js 22
+```bash
+cd ~/freellmapi
+PATH="$PREFIX/opt/nodejs-22/bin:$PATH" npm install --no-audit --no-fund
+```
+
+### 7. Create `freellmapi` command (works in Meera Studio & Termux)
+```bash
+mkdir -p "$PREFIX/bin"
+cat > "$PREFIX/bin/freellmapi" <<'EOF'
+#!/usr/bin/env bash
+cd "$HOME/freellmapi" || exit 1
+export PATH="$PREFIX/opt/nodejs-22/bin:$PATH"
+exec npm run dev
+EOF
+chmod +x "$PREFIX/bin/freellmapi"
+```
+
+### 8. Start FreeLLMAPI
+```bash
+freellmapi
+```
+
+### 9. Connect Claude Code (Settings → Claude Code → Custom Providers)
+- **Name:** `FreeLLMAPI`
+- **Base URL:** `http://localhost:3001` *(bina `/v1` ke)*
+- **API Key:** Dashboard ke **Keys** page se **Unified API Key** (Bearer token)
+- **Models:** Model ID (jaise `auto`) likh kar **`+`** dabao.
+
+---
+
 <div align="center">
 
 # FreeLLMAPI
