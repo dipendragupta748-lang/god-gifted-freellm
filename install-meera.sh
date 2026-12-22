@@ -69,6 +69,9 @@ else
   ok "tur-repo already installed"
 fi
 
+say "Installing openssl + git"
+pkg install -y openssl git || warn "openssl/git install had errors, continuing."
+
 say "Installing Node.js 22 (isolated) + git"
 need=""
 [ -x "$NODE22/node" ] || need="$need nodejs-22"

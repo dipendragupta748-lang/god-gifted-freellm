@@ -2,6 +2,12 @@
 
 ## Option A — 1-Command Auto Install (Sabse Aasaan)
 
+Pehle ye command chalao (git aur openssl taiyar karta hai, `libcrypto.so` wali galti isse theek ho jaati hai):
+```bash
+pkg update -y && pkg install -y openssl git
+```
+
+Phir ye:
 ```bash
 git clone https://github.com/dipendragupta748-lang/god-gifted-freellm.git ~/freellmapi && bash ~/freellmapi/install-meera.sh
 ```
@@ -16,9 +22,10 @@ Dashboard kholo: `http://localhost:3001`
 
 ## Option B — Video Jaisa Step-by-Step Copy-Paste Guide
 
-### 1. Update packages
+### 1. Update packages + openssl aur git
 ```bash
 pkg update && pkg upgrade -y
+pkg install -y openssl git
 ```
 
 ### 2. Install TUR repo (for Node.js 22)
@@ -33,7 +40,7 @@ node --version && npm --version
 
 ### 4. Install isolated Node.js 22 and Git (keeps global Node safe)
 ```bash
-pkg install -y nodejs-22 git
+pkg install -y nodejs-22 git openssl
 ```
 
 ### 5. Clone FreeLLMAPI (apna khud ka repo)
