@@ -664,3 +664,9 @@ How each provider's ToS views a personal, single-user proxy — reviewed provide
 ## License
 
 [MIT](./LICENSE)
+
+---
+
+## Video Guide (Android / AntiGem / Meera Studio)
+
+Setup ka poora video yahan dekho: [How to Setup FreeLLMAPI in AntiGem on Android | Use Claude Code FREE](https://youtu.be/1KPy8GWlW_g?si=zIkMVUVUfim6bnn8)
